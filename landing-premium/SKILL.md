@@ -1,111 +1,149 @@
 ---
 name: landing-premium
 description: >-
-  Declina un'idea qualsiasi (un brand, un prodotto, un portfolio, un tema) nel
-  brief strutturato che genera una landing page premium, cinematica e "3D
-  scroll" — quella con lo scroll che sembra un trailer. Non costruisce lei il
-  sito: produce il PROMPT pronto da incollare in Claude Code (modello Fable 5)
-  con la troupe Seedance 2.0 collegata via connettore MCP di Higgsfield.
-  Attivala quando l'utente vuole "una landing premium", "un sito cinematico",
-  "un sito 3D scroll", "un sito come quello di Wimbledon", "il prompt per
-  Seedance/Higgsfield", oppure quando ti dà solo un tema ("fammi il sito per la
-  mia torrefazione") e vuole il brief da lanciare. Se il contesto è troppo
-  debole per una regia sensata, fa UN solo batch di domande mirate, poi produce
-  il brief. Chiede sempre se lo vuole in inglese o in italiano. NON usare per
-  siti standard/gestionali o quando non c'è nessun intento cinematico.
+  Costruisce landing page e siti-esperienza cinematografici premium (stile
+  award-winning) end-to-end. Fa domande guidate all'utente, compone un brief
+  creativo, genera gli asset visivi (1 hero image di riferimento + N clip video
+  coerenti via MCP Higgsfield/Seedance), li processa con ffmpeg (frame per lo
+  scroll-scrub su canvas, video background ottimizzati, loop hover per le card,
+  poster still), costruisce il sito (hero scroll-scrub, sezioni full-bleed con
+  parallasse, griglia di card con autoplay all'hover, form/CTA, grana pellicola,
+  reveal on-scroll, versione mobile con card swipe) e lo verifica su localhost.
+  USA SEMPRE questa skill quando l'utente vuole una landing page, una one-page,
+  un sito vetrina, un sito-esperienza, una hero cinematografica, un sito
+  "premium / di lusso / award-winning", oppure incolla un prompt che descrive un
+  sito con video, scroll animato o effetti — anche senza dire esplicitamente
+  "landing". Triggera con frasi come "fammi una landing per X", "sito
+  cinematografico", "landing di lusso con video", "one-page animata", "hero a
+  scroll", "un sito-esperienza per il brand Y", "costruisci il sito da questo
+  brief". NON usarla per semplici ritocchi a siti esistenti, blog su CMS, o web
+  app applicative con logica di business.
+compatibility: >-
+  Richiede il MCP di generazione media Higgsfield/Seedance (generate_image,
+  generate_video, models_explore, balance, job_display) per gli asset, ffmpeg
+  nel PATH per il processing, e i preview tools (preview_start/eval/screenshot)
+  per la verifica su localhost. Se il MCP media non è collegato, la skill può
+  comunque costruire il sito con asset placeholder e spiegarlo all'utente.
 ---
 
-# LANDING PREMIUM
+# Landing Premium
 
-Il tuo lavoro è **declinare l'idea dell'utente nella forma che funziona**: prendere un tema magari vago e restituire un *brief da regista* già montato, pronto da lanciare. Non generi tu il sito e non chiami tu la troupe: **produci il prompt**. Poi lo incolla l'utente (o lo esegui in una sessione dove l'MCP è collegato).
+Costruisce **landing page cinematografiche da premio** — il tipo di sito che sembra
+uscito da Awwwards: hero che si "scrub-a" con lo scroll come un film, sezioni
+full-bleed con parallasse, card che si animano all'hover, tipografia editoriale,
+grana pellicola, e un mondo visivo coerente generato apposta con l'AI.
 
-## I tre mestieri (tienili in testa)
+La regola d'oro di questa skill: **prima si genera UNA hero image di riferimento,
+poi TUTTE le clip video la referenziano.** È questo che rende il sito coerente
+invece di un collage di generazioni scollegate. Un mondo, una luce, una palette.
 
-- **Fable 5 = il regista.** Legge il brief, scrive la storia visiva, decide la struttura del sito, monta tutto.
-- **Seedance 2.0 (su Higgsfield) = la troupe.** Non decide niente: gira le clip e scatta le immagini che il regista ordina.
-- **L'utente = l'art director.** Dà il brief, giudica, chiede le correzioni.
+Non è un generatore di template. È un piccolo studio creativo: intervista il
+cliente, scrive un brief, produce gli asset, monta il sito e lo collauda.
 
-**Tu, questa skill, sei l'assistente di produzione**: trasformi l'idea dell'art director nel brief che il regista sa leggere. Il tuo output è testo, non un sito.
+## Il flusso (5 fasi)
 
-> ⚠️ **Il limite onesto, da dire chiaro.** Questa skill ti dà la **struttura**, non la **regia**. Riempie gli slot; non decide *dove va l'oro*. Un brief ben montato è metà del lavoro: l'altra metà è occhio (gerarchia, restraint, ritmo) e si allena guardando siti da premio. Non promettere all'utente un sito da award solo perché il brief è pieno.
+Segui le fasi in ordine. Ogni fase ha un file di riferimento da leggere **quando
+ci arrivi** (non tutti in una volta — carica il contesto che serve, quando serve).
 
-## Il processo (5 step)
+### Fase 0 — Intake: intervista il cliente
+Non partire mai a costruire "a sensazione". Fai domande mirate.
+→ Leggi `references/intake-questions.md` per il set di domande e come porle bene
+(con lo strumento `AskUserQuestion` quando disponibile, per rendere le scelte
+comode). Copri: soggetto/brand, settore, obiettivo, mood & palette, sezioni,
+se c'è una griglia prodotti/tier, tipo di CTA/form, quante clip video (⇒ budget),
+tipografia, tono di voce.
 
-### Step 1 — Leggi il contesto, decidi se chiedere
+Se l'utente ti ha già dato un brief dettagliato (come un prompt lungo), **non
+ri-interrogarlo su tutto**: estrai le risposte dal brief, poi chiedi solo i 2-3
+buchi che restano e conferma.
 
-Guarda cosa ti ha dato l'utente e valuta se hai abbastanza per una **regia sensata**. Ti servono, come minimo, cinque cose (le variabili che decidono il brief):
+### Fase 1 — Brief: componi ed esegui il prompt creativo
+Trasforma le risposte in un unico **brief creativo** strutturato (soggetto,
+palette, sezioni, copy di riferimento, elenco delle clip con la loro regia).
+→ Leggi `references/prompt-recipe.md` per lo schema esatto.
+Mostralo all'utente in forma breve e chiedi l'ok prima di spendere crediti.
 
-1. **Soggetto** — brand/prodotto/persona *e cosa vende o comunica*.
-2. **Registro emotivo** — heritage · energia · lusso · minimale/tech · altro (mappa alle varianti, vedi Step 2).
-3. **Oggetto focale** — l'UN elemento che può reggere l'80% della scena.
-4. **Riferimento visivo o palette** — un sito che piace (Awwwards & co.) o 2-3 colori. *Un riferimento vale dieci aggettivi.*
-5. **Azione** — cosa deve fare chi arriva (comprare, prenotare, iscriversi, contattare, solo ammirare).
+### Fase 2 — Asset: genera hero + clip
+Genera **1 hero image** (still di riferimento, 16:9, alta risoluzione) e poi
+**N clip** Seedance che la referenziano.
+→ Leggi `references/asset-generation.md` per modelli, parametri, controllo costi,
+la tecnica del reference-image, e i trucchi di regia.
+Poi scarica le clip e lancia la pipeline ffmpeg (`assets/process.sh`).
 
-**Regola del batch unico.** Se manca ciò che serve per un istinto di regia:
+### Fase 3 — Build: monta il sito
+Costruisci il sito riusando l'engine e il design-system già pronti.
+→ Leggi `references/build-guide.md`. Parti da `assets/engine.js`,
+`assets/styles.css` e `assets/index.html` come scaffold, poi personalizza
+palette, copy e sezioni. Non riscrivere il motore scroll-scrub da zero: è
+delicato (damping, DPR, fallback) e quello nell'asset è già collaudato.
 
-- **Contesto troppo magro** (hai solo un tema secco tipo "una torrefazione") → fai **UN solo batch** di domande — solo quelle che cambierebbero davvero il brief. Le domande pronte sono in [`assets/domande.md`](assets/domande.md). Mai un secondo interrogatorio: dopo il batch, monti.
-- **Contesto parziale** → **non bloccare**. Monta sul provvisorio e **nomina le variabili che lo ribalterebbero**: *"Ho ipotizzato registro heritage e oggetto focale = il chicco; se invece è energia/prodotto, cambia la sezione hero — dimmi e rigiro."*
-- **Contesto ricco** (soggetto, registro, oggetto, riferimento, azione già chiari) → **non chiedere niente**, vai diretto allo Step 2.
+### Fase 4 — Verifica: localhost + checklist
+Lancia su localhost e **verifica davvero** i tre punti critici: hero scroll-scrub,
+hover autoplay delle card, form/CTA.
+→ La sezione "Verifica" di `references/build-guide.md` spiega il metodo e — cosa
+fondamentale — il **gotcha dell'ambiente headless** (la preview è `document.hidden`,
+quindi i video muti non avanzano e le transizioni CSS si congelano; gli screenshot
+dipingono in modo affidabile solo a `scrollY = 0`). Verifica via `eval` sullo
+stato del DOM, non solo con gli screenshot. Non dire "fatto" senza aver
+controllato questi tre punti.
 
-Chiedi **sempre** una cosa sola in coda, se non l'ha detto: **lingua dell'output — inglese o italiano?** (default suggerito: inglese, come gli esempi Wimbledon — i modelli video rendono meglio; ma è una sua scelta.)
+## Principi di design (la stella polare)
 
-### Step 2 — Scegli il registro (mappa alle 3 varianti)
+Questi valgono per ogni landing, qualunque brand:
 
-Il registro decide tutto: palette, ritmo, tipo di scroll, cosa fa l'oggetto focale. Usa le tre varianti Wimbledon come **archetipi di partenza** — non come gabbie. Dettaglio pieno in [`assets/esempi-wimbledon.md`](assets/esempi-wimbledon.md).
+- **Coerenza del mondo visivo.** Un'unica hero image di riferimento alimenta ogni
+  clip. Stessa luce, stessa palette, stesso "set". È la differenza tra un film e
+  un collage.
+- **Due strati di colore.** Uno strato "lusso" (i colori caldi/materici del brand:
+  crema, oro, champagne, avorio…) e una "cornice istituzionale" (2 colori scuri e
+  decisi che fanno da struttura). Il lusso respira, la cornice contiene.
+- **Tipografia editoriale.** Un serif da display per le frasi grandi + un sans
+  pulito per label/kicker/UI (maiuscoletto, tracking largo). Mai un solo font.
+- **Aria.** Whitespace generoso. Il lusso è ciò che *non* metti.
+- **Movimento lento.** Push lenti, dissolvenze, parallasse gentile. Niente
+  animazioni "nervose". La calma è premium.
+- **Grana + vignettatura.** Un filo di grana pellicola e una vignettatura leggera
+  legano gli asset AI e tolgono il "sapore digitale".
+- **Copy sensoriale, mai urlato.** Frasi brevi, evocative, sicure di sé. L'esclusività
+  si suggerisce, non si strilla.
+- **Mobile vero.** Le griglie diventano caroselli swipe con scroll-snap; i titoli
+  non devono mai debordare (verifica `scrollWidth ≤ clientWidth`).
 
-| Registro | Archetipo | Quando | Cifra premium |
-|---|---|---|---|
-| **Heritage / sacro** | *Hallowed Ground* | brand film, storytelling istituzionale, "orologio di lusso" | scroll = pellegrinaggio, scarsità estrema (accent 3 volte) |
-| **Energia / dinamico** | *Match Point* | wow immediato, un prodotto-eroe, fisica al rallentatore | orbita scroll-scrub dell'oggetto + volo concatenato + HUD |
-| **Lusso / hospitality** | *The Fortnight* | e-commerce/esperienza, vendere un'esperienza premium | layer crema+oro sul frame istituzionale, griglia tier monetizzabile |
+## Struttura dell'output
 
-Prendi l'archetipo più vicino e **ri-vestilo** sul soggetto dell'utente (il "chicco" al posto della pallina, la "sala di degustazione" al posto del palco sul Centre Court). Se il soggetto è ibrido, fondi due registri ma tieni **una** dominante: un mondo solo.
+Crea il sito in una cartella dedicata (es. `nome-progetto/`) con questa forma:
 
-### Step 3 — Monta i 5 blocchi
+```
+nome-progetto/
+├── index.html
+├── styles.css
+├── main.js
+├── tools/process.sh
+└── assets/
+    ├── fonts/            (se hai font locali da riusare)
+    ├── hero.png          (master della hero image)
+    ├── video/
+    │   ├── raw/clip1..N.mp4      (originali scaricati, non serviti)
+    │   ├── clip*.mp4             (background ottimizzati)
+    │   └── card-*.mp4            (loop per hover)
+    ├── frames/hero/f_0001.jpg…  + manifest.json   (scroll-scrub)
+    └── posters/*.jpg     (still per card, sezioni, poster dei video)
+```
 
-Il prompt è un **brief, non un incantesimo**: non più lungo, più *strutturato*. Sempre gli stessi cinque blocchi. Template completo e annotato in [`assets/template-prompt.md`](assets/template-prompt.md).
+## Note importanti
 
-1. **① COSA + livello** — sito one-page cinematico, 3D scroll, award-winning. Dà l'asticella.
-2. **② CHI — il brand** — brand + concept concreto. Più è preciso, più il regista sa cosa girare.
-3. **③ COME SI VEDE** — tipografia, palette e **un riferimento**.
-4. **④ COME SI MUOVE** — la narrativa dello scroll, **sezione per sezione**. È il blocco che rende il sito un film invece di una brochure. *È anche il più dimenticato: toglilo e il "3D cinematico" sparisce.*
-5. **⑤ CHI GIRA** — Seedance 2.0 su Higgsfield (mode, risoluzione, aspetto, durata clip).
-
-### Step 4 — Applica le mosse da director
-
-Sopra i cinque blocchi, le mosse che alzano il risultato da "landing carina" a "sito da premio". Vanno **scritte dentro** il blocco ④/⑤. Dettaglio in [`assets/mosse-da-director.md`](assets/mosse-da-director.md).
-
-- **Immagine di riferimento a ogni clip** → un mondo coerente (genera prima UN hero image, poi passala a ogni clip).
-- **Concatenazione** → l'ultimo frame di una clip è il primo della successiva: lo scroll è un'unica ripresa.
-- **Scroll-scrub** → le clip come sequenza di frame che avanza mentre si scrolla (canvas frame sequence).
-- **Marcatori di sezione** → nominare gli spazi/momenti mentre si scende.
-- **Disciplina cromatica** → l'accent (l'oro) usato **esattamente tre volte**, mai ovunque. Il vuoto è una scelta.
-
-### Step 5 — Consegna
-
-Produci il brief **nella lingua scelta**, in un unico blocco di codice pronto da copiare. Poi, in due righe fuori dal blocco:
-
-1. **Ricorda il setup** (una riga + rimando): *"Prima di lanciarlo: modello su Fable 5, effort su extra/max, connettore Higgsfield MCP acceso — checklist in [`assets/setup-mcp.md`](assets/setup-mcp.md)."*
-2. **Invita a iterare**: *"Il risultato sarà unico (Seedance non fotocopia). Non ripartire da zero: aggiusta. Prova 'rendi la palette più calda', 'accorcia la hero', 'aggiungi una sezione prezzi'."*
-
-Chiudi nominando **una** scelta di regia che hai preso al posto suo, così l'art director può ribaltarla: *"Ho messo l'oro solo su hero, prezzo e CTA — se vuoi più opulenza, sposto."*
-
-## Prima di lanciare: il setup (scope end-to-end)
-
-La skill copre anche il setup, così l'utente parte davvero. Riepilogo — dettaglio in [`assets/setup-mcp.md`](assets/setup-mcp.md):
-
-- **Claude Code** aperto, sessione nuova. Modello **Fable 5**. Effort **extra/max**.
-- Account **Higgsfield** con credito (le riprese si pagano).
-- **Connettore MCP** di Higgsfield aggiunto e **toggle ON** (l'errore n.1 è lasciarlo spento: "Fable non genera immagini" = nel 90% dei casi il toggle è off).
-
-## Regola d'oro
-
-Lo strumento dà la macchina da presa, non l'occhio. La skill dà la struttura, non la regia. **Monta un brief pulito, di' onestamente dove finisce il tuo lavoro e dove inizia quello dell'art director.**
-
-## File di riferimento (`assets/`)
-
-- [`domande.md`](assets/domande.md) — il batch unico di intake (le domande da fare se il contesto è debole).
-- [`template-prompt.md`](assets/template-prompt.md) — lo scheletro dei 5 blocchi, annotato, con uno slot-fill di esempio.
-- [`mosse-da-director.md`](assets/mosse-da-director.md) — le mosse da director + le 5 decisioni di regia (gerarchia, restraint, oggetto focale, ritmo, coerenza).
-- [`esempi-wimbledon.md`](assets/esempi-wimbledon.md) — i tre prompt gold (Hallowed Ground · Match Point · The Fortnight) da usare come archetipi.
-- [`setup-mcp.md`](assets/setup-mcp.md) — la checklist di setup (Fable 5, effort, connettore Higgsfield MCP, verifica toggle).
+- **Crediti.** Le clip Seedance costano (verifica con `balance` e `get_cost` prima).
+  Chiedi conferma all'utente prima di generare N clip. Tipicamente 3-4 clip bastano
+  per una landing ricca; riusa le stesse clip su più sezioni/card se serve.
+- **Fallback senza MCP media.** Se il MCP di generazione non è collegato, costruisci
+  comunque il sito con immagini/gradient placeholder e di' chiaramente all'utente
+  cosa manca e come collegarlo.
+- **Disclaimer.** Se il soggetto evoca un marchio reale (evento, club, azienda),
+  metti in footer una riga che chiarisce che è un tributo/omaggio creativo
+  indipendente, non affiliato. Non usare loghi/font protetti oltre la demo.
+- **Riuso.** Se in un progetto precedente esistono già font, loghi o un engine
+  adatto (es. una landing sorella nella stessa cartella), riusali invece di
+  ripartire da zero.
+- **Non overtriggerare.** Per un ritocco a un sito esistente o una web app
+  applicativa, non serve tutta questa macchina: fallo direttamente.
+```

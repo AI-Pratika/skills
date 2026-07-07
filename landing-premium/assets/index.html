@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- LANDING PREMIUM scaffold. Replace [[PLACEHOLDERS]] and wire real asset paths.
+     Every section is optional — keep what the brief needs. Hooks must stay intact
+     (ids/classes/data-attrs) so engine.js works by convention. -->
+<html lang="[[en|it]]">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[[BRAND]] — [[tagline]]</title>
+<meta name="description" content="[[one-line description]]">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d2360'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader"><div class="loader-inner">
+    <img class="loader-crest" src="assets/logo.svg" alt="[[BRAND]]" onerror="this.style.display='none'">
+    <div class="loader-word">[[BRAND]]</div>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div></div>
+
+  <div id="grain"></div>
+
+  <!-- TOP BAR -->
+  <header id="topbar">
+    <div class="tb-left"><img class="tb-crest" src="assets/logo.svg" alt="[[BRAND]]" onerror="this.style.display='none'"><span class="tb-word">[[BRAND]]</span></div>
+    <div class="tb-center">[[tagline breve]]</div>
+    <a class="tb-right" href="#form">[[CTA]]</a>
+  </header>
+
+  <!-- HERO — scroll-scrub (clip 1) -->
+  <section id="hero"><div class="hero-sticky">
+    <img class="hero-poster" id="heroPoster" src="assets/posters/hero.jpg" alt="[[hero alt]]">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-scrim"></div>
+    <div class="hero-copy" id="heroCopy">
+      <span class="hero-kicker">[[KICKER]]</span>
+      <h1 class="hero-title">[[BRAND]]</h1>
+      <p class="hero-sub">[[sottotitolo evocativo]]</p>
+    </div>
+    <div class="scrollcue" id="scrollcue"><span>[[Scroll]]</span><div class="cue-line"></div></div>
+  </div></section>
+
+  <!-- CINEMA A (clip 2) — left -->
+  <section class="cinema" id="section-a">
+    <div class="cinema-bg" data-parallax="0.18">
+      <video muted loop playsinline preload="none" poster="assets/posters/a.jpg"><source src="assets/video/clip2.mp4" type="video/mp4"></video>
+    </div>
+    <div class="cinema-scrim left"></div>
+    <div class="cinema-inner left"><div class="block">
+      <span class="eyebrow reveal">[[KICKER]]</span>
+      <h2 class="display reveal d1">[[Frase.]] <span class="italic">[[accento.]]</span></h2>
+      <p class="lede reveal d2">[[Lede sensoriale di 2-3 righe.]]</p>
+    </div></div>
+  </section>
+
+  <!-- CARD GRID (hover autoplay) -->
+  <section class="editorial" id="grid-sec">
+    <div class="sec-head">
+      <span class="eyebrow reveal">[[KICKER]]</span>
+      <h2 class="sec-title reveal d1">[[Titolo]] <span class="italic">[[sezione.]]</span></h2>
+      <p class="sec-sub reveal d2">[[Sottotitolo di una frase.]]</p>
+      <div class="rule reveal d3"></div>
+    </div>
+    <div class="tiers" id="tiers">
+      <article class="tier reveal" data-clip="assets/video/card-1.mp4">
+        <div class="tier-media"><img src="assets/posters/card1.jpg" alt="[[…]]"><video muted loop playsinline preload="none"></video><span class="tier-tag">[[Tag]]</span></div>
+        <div class="tier-body"><h3 class="tier-name">[[Nome]]</h3><p class="tier-pitch">[[Pitch di una riga.]]</p>
+          <div class="tier-foot"><div class="tier-price">[[€000]]<small>[[per …]]</small></div><a class="tier-cta" href="#form">[[Enquire]] <span class="arw">→</span></a></div>
+        </div>
+      </article>
+      <article class="tier reveal d1" data-clip="assets/video/card-2.mp4">
+        <div class="tier-media"><img src="assets/posters/card2.jpg" alt="[[…]]"><video muted loop playsinline preload="none"></video><span class="tier-tag">[[Tag]]</span></div>
+        <div class="tier-body"><h3 class="tier-name">[[Nome]]</h3><p class="tier-pitch">[[Pitch di una riga.]]</p>
+          <div class="tier-foot"><div class="tier-price">[[€000]]<small>[[per …]]</small></div><a class="tier-cta" href="#form">[[Enquire]] <span class="arw">→</span></a></div>
+        </div>
+      </article>
+      <article class="tier reveal d2" data-clip="assets/video/card-3.mp4">
+        <div class="tier-media"><img src="assets/posters/card3.jpg" alt="[[…]]"><video muted loop playsinline preload="none"></video><span class="tier-tag">[[Tag]]</span></div>
+        <div class="tier-body"><h3 class="tier-name">[[Nome]]</h3><p class="tier-pitch">[[Pitch di una riga.]]</p>
+          <div class="tier-foot"><div class="tier-price">[[€000]]<small>[[per …]]</small></div><a class="tier-cta" href="#form">[[Enquire]] <span class="arw">→</span></a></div>
+        </div>
+      </article>
+    </div>
+    <p class="swipe-hint">← [[Swipe]] →</p>
+    <p class="tiers-note reveal">[[Riga di chiusura sezione (opzionale).]]</p>
+  </section>
+
+  <!-- CINEMA B (clip 3) — right -->
+  <section class="cinema" id="section-b">
+    <div class="cinema-bg" data-parallax="0.16">
+      <video muted loop playsinline preload="none" poster="assets/posters/b.jpg"><source src="assets/video/clip3.mp4" type="video/mp4"></video>
+    </div>
+    <div class="cinema-scrim right"></div>
+    <div class="cinema-inner right"><div class="block">
+      <span class="eyebrow reveal">[[KICKER]]</span>
+      <h2 class="display reveal d1">[[Frase]] <span class="italic">[[accento.]]</span></h2>
+      <p class="lede reveal d2">[[Lede.]]</p>
+    </div></div>
+  </section>
+
+  <!-- CINEMA C (clip 4) — center -->
+  <section class="cinema" id="section-c">
+    <div class="cinema-bg" data-parallax="0.14">
+      <video muted loop playsinline preload="none" poster="assets/posters/c.jpg"><source src="assets/video/clip4.mp4" type="video/mp4"></video>
+    </div>
+    <div class="cinema-scrim center"></div>
+    <div class="cinema-inner center"><div class="block">
+      <span class="eyebrow reveal">[[KICKER]]</span>
+      <h2 class="display reveal d1">[[Frase,]] <span class="italic">[[accento.]]</span></h2>
+      <p class="lede reveal d2">[[Lede.]]</p>
+    </div></div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section id="form"><div class="inv-wrap">
+    <div class="inv-lead">
+      <span class="eyebrow reveal">[[KICKER]]</span>
+      <h2 class="inv-title reveal d1">[[Titolo]] <span class="italic">[[form.]]</span></h2>
+      <p class="inv-lede reveal d2">[[Lede del form.]]</p>
+      <p class="inv-note reveal d3">[[Nota di scarsità/esclusività.]]</p>
+    </div>
+    <form class="lead-form reveal d2" id="leadForm" novalidate>
+      <div class="lead-fields">
+        <div class="two-col">
+          <div class="field"><label for="f-name">[[Nome]]</label><input id="f-name" name="name" type="text" placeholder="[[…]]" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@address.com" required></div>
+        </div>
+        <!-- Opzionale: select name="tier" abilita la personalizzazione del messaggio -->
+        <div class="field"><label for="f-tier">[[Scelta]]</label>
+          <select id="f-tier" name="tier" required>
+            <option value="" disabled selected>[[Seleziona…]]</option>
+            <option>[[Opzione A]]</option><option>[[Opzione B]]</option><option>[[Opzione C]]</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">[[Nota (opzionale)]]</label><textarea id="f-msg" name="message" placeholder="[[…]]"></textarea></div>
+        <button class="submit" type="submit"><span>[[CTA]]</span></button>
+        <p class="lead-fine">[[Nota legale: sito dimostrativo, nessun pagamento, dati non salvati.]]</p>
+      </div>
+      <div class="lead-success">
+        <div class="tick">✓</div>
+        <h3>[[Ricevuto.]]</h3>
+        <p data-success-line>[[Grazie. Ti scriviamo presto.]]</p>
+      </div>
+    </form>
+  </div></section>
+
+  <!-- FOOTER -->
+  <footer id="colophon">
+    <div class="foot-wrap">
+      <div class="foot-brand"><img src="assets/logo.svg" alt="[[BRAND]]" onerror="this.style.display='none'"><span>[[BRAND]]</span></div>
+      <div class="foot-mid">[[tagline]]</div>
+      <div class="foot-right">[[Est. / luogo]]</div>
+    </div>
+    <p class="foot-fine">[[Disclaimer: tributo creativo indipendente se il soggetto evoca un brand reale.]]</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

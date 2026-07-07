@@ -1,52 +1,64 @@
 # LANDING PREMIUM
 
-Una skill che **declina un'idea qualsiasi nel brief che genera una landing page premium** — quella cinematica, "3D scroll", con lo scroll che sembra un trailer. Tu dai un tema ("una torrefazione", "il mio portfolio", "un brand di gioielli"); lei ti restituisce il **prompt già montato**, pronto da incollare in Claude Code.
+Uno **studio creativo in una skill**: costruisce landing page cinematografiche
+premium (stile award-winning) **end-to-end**. Non ti dà solo il brief — intervista
+il cliente, scrive il prompt, **genera gli asset AI, monta il sito e lo collauda su
+localhost**. Tu dai un tema; lei ti consegna il sito che gira.
 
-Non costruisce lei il sito: produce il **brief da regista**. Poi lo lanci tu.
+> È un esecutore, non un generatore di brief: fa le domande, chiama la troupe
+> Seedance, processa i video, scrive HTML/CSS/JS e verifica il risultato nel browser.
 
-## Il modello mentale: tre mestieri
+## Come funziona (5 fasi)
 
-- **Fable 5 = il regista** — legge il brief, scrive la storia visiva, decide la struttura, monta.
-- **Seedance 2.0 (su Higgsfield) = la troupe** — gira le clip e scatta le immagini che il regista ordina.
-- **Tu = l'art director** — dai il brief, giudichi, chiedi le correzioni.
+1. **Intake** — domande guidate (con `AskUserQuestion`): soggetto, settore,
+   obiettivo/CTA, mood & palette (6 preset pronti), sezioni, griglia card, numero
+   clip, font, tono. Se hai già un brief, lo estrae e chiede solo i buchi.
+2. **Brief** — compone lo schema del prompt (hero image + regia delle clip +
+   sezioni + copy), lo mostra e chiede l'ok prima di spendere crediti.
+3. **Asset** — genera **1 hero image di riferimento** + N clip Seedance 2.0 che
+   **la referenziano** (la regola d'oro della coerenza), poi la pipeline ffmpeg
+   (frame per lo scroll-scrub, video background ottimizzati, loop hover, poster).
+4. **Build** — riusa un **engine** e un **design-system** già collaudati: basta
+   cambiare i token di palette e il copy.
+5. **Verifica** — localhost + checklist, con documentato il **gotcha headless**
+   (`document.hidden` congela video/transizioni; gli screenshot rendono solo a
+   `scrollY=0`) e il metodo giusto per aggirarlo.
 
-La skill è l'**assistente di produzione**: trasforma la tua idea nel brief che il regista sa leggere.
+## La regola d'oro
 
-## Come funziona
-
-1. **Legge il contesto.** Se è troppo debole per una regia sensata, fa **un solo batch** di domande mirate (soggetto, registro, oggetto focale, riferimento, azione, lingua). Mai un secondo interrogatorio.
-2. **Sceglie il registro** mappandolo a uno dei tre archetipi Wimbledon (heritage · energia · lusso) e lo ri-veste sul tuo soggetto.
-3. **Monta i 5 blocchi** del brief: ① cosa+livello · ② brand+concept · ③ come si vede · ④ come si muove (lo scroll narrative) · ⑤ chi gira.
-4. **Applica le mosse da director**: reference a ogni clip, concatenazione, scroll-scrub, marcatori di sezione, l'accent usato esattamente 3 volte.
-5. **Consegna** il prompt (in inglese o italiano, a tua scelta) + la checklist di setup + le frasi per iterare.
-
-## Cosa copre (scope end-to-end)
-
-Oltre a generare il prompt, include il **setup**: modello su Fable 5, effort su extra/max, connettore **Higgsfield MCP** e verifica del toggle (l'errore n.1 è lasciarlo spento), più la formula per stimare i costi in crediti.
-
-## Il limite onesto
-
-La skill ti dà la **struttura**, non la **regia**. Riempie gli slot; non decide *dove va l'oro*. Un brief pulito è metà del lavoro — l'altra metà è occhio (gerarchia, restraint, ritmo), e si allena guardando siti da premio. Lo strumento dà la macchina da presa, non l'occhio.
+**Prima UNA hero image di riferimento, poi TUTTE le clip la referenziano.** È
+questo che rende il sito un mondo coerente — una luce, una palette, un set —
+invece di un collage di generazioni scollegate.
 
 ## Struttura
 
 ```
 landing-premium/
-├── SKILL.md                      # le istruzioni operative (il processo)
+├── SKILL.md                      # l'orchestratore (le 5 fasi + principi di design)
 ├── README.md                     # questo file
+├── references/
+│   ├── intake-questions.md       # le domande + 6 preset mood/palette
+│   ├── prompt-recipe.md          # schema brief → asset (con esempio completo)
+│   ├── asset-generation.md       # workflow MCP: hero ref → clip, costi, gotcha
+│   └── build-guide.md            # catalogo sezioni + hook + verifica + gotcha headless
 └── assets/
-    ├── domande.md                # il batch unico di intake
-    ├── template-prompt.md        # lo scheletro dei 5 blocchi + esempio slot-fill
-    ├── mosse-da-director.md      # le mosse tecniche + le 5 decisioni di regia
-    ├── esempi-wimbledon.md       # i 3 prompt gold (archetipi)
-    └── setup-mcp.md              # checklist Fable 5 + connettore Higgsfield MCP
+    ├── engine.js                 # motore scroll-scrub/grain/parallax/hover/form
+    ├── styles.css                # design-system: ri-vesti tutto coi :root token
+    ├── index.html                # scaffold con tutte le sezioni cablate
+    ├── process.sh                # pipeline ffmpeg (mappa clip→slot editabile)
+    └── launch.json               # template server di preview
 ```
 
 ## Requisiti
 
-- Claude Code (app desktop) con modello **Fable 5** (o Opus 4.8, con qualche prompt in più).
-- Account **Higgsfield** con credito e il connettore **MCP** collegato.
+- **Claude Code** con i preview tools (per lanciare e verificare su localhost).
+- **MCP Higgsfield/Seedance 2.0** collegato (per generare hero image + clip).
+- **ffmpeg** nel PATH (per la pipeline degli asset).
+- Account Higgsfield con credito (le riprese si pagano; la skill fa il preflight).
+
+Se il MCP media non è collegato, la skill costruisce comunque il sito con asset
+placeholder e spiega cosa manca.
 
 ---
 
-Parte del corso **"Landing Page Premium con Fable 5"** di [AI Pratika](https://aipratika.com).
+Parte del corso **"Landing Page Premium"** di [AI Pratika](https://aipratika.com).

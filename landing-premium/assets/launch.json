@@ -1,0 +1,12 @@
+{
+  "//": "Template for .claude/launch.json — set name, --directory and port to your project. Then preview_start with this name.",
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "landing",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4180", "--directory", "PROJECT_DIR"],
+      "port": 4180
+    }
+  ]
+}
